@@ -125,8 +125,7 @@ jobs:
                       Toast.makeText(this, "កំពុងទាញយកទៅថត Downloads…", Toast.LENGTH_LONG).show();
                   });
 
-                  String url = prefs().getString("url", null);
-                  if (url == null) askUrl("បញ្ចូលអាសយដ្ឋាន server (បង្ហាញលើកុំព្យូទ័រ)"); else web.loadUrl(url);
+                  web.loadUrl(prefs().getString("url", "http://78.154.103.52:10266"));
               }
 
               private SharedPreferences prefs() { return getSharedPreferences("samray", MODE_PRIVATE); }
@@ -134,7 +133,7 @@ jobs:
               private void askUrl(String msg) {
                   final EditText et = new EditText(this);
                   et.setHint("http://192.168.1.10:8000");
-                  et.setText(prefs().getString("url", "http://"));
+                  et.setText(prefs().getString("url", "http://78.154.103.52:10266"));
                   new AlertDialog.Builder(this).setTitle("Server").setMessage(msg).setView(et).setCancelable(false)
                       .setPositiveButton("បើក", (d, w) -> {
                           String u = et.getText().toString().trim();
